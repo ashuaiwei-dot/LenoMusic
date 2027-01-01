@@ -176,7 +176,8 @@ struct AddToList: View {
 }
 
 struct SearchView: View {
-    @State private var text = "", query = ""
+    @State private var text = ""
+    @State    private    var    query = ""
     @State private var filter: Source?
     @State private var results: [Source: [Track]] = [:]
     @State private var failed = Set<Source>()
