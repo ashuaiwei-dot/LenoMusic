@@ -203,7 +203,8 @@ struct ImportView: View {
     @State    private    var    name = ""
     @State    private    var    error    =    ""
     @State private var preview: Playlist?
-    @State private var choose = false, reading = false
+    @State private var choose = false
+    @State    private    var    reading = false
     var body: some View {
         NavigationStack {
             Form {
