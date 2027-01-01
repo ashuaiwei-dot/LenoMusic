@@ -22,7 +22,9 @@ struct ModeButton: View {
 struct Tracks: View {
     let page: Page
     @EnvironmentObject var player: Player
-    @State private var selecting = false, deleting = false, renaming = false
+    @State private var selecting = false
+    @State    private    var    deleting = false
+    @State    private    var    renaming = false
     @State private var selection = Set<String>()
     @State private var name = ""
     var list: Playlist? { player.library.playlists.first { $0.id == page.listID } }
