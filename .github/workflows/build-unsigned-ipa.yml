@@ -1,0 +1,53 @@
+name: Build unsigned IPA
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned iPhone app
+        run: |
+          xcodebuild \
+            -project ios/LenoMusic.xcodeproj \
+            -target LenoMusic \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            SYMROOT="$PWD/build"
+
+      - name: Package IPA
+        run: |
+          APP_PATH="$(find build -type d -name 'LenoMusic.app' | head -n 1)"
+          if [ -z "$APP_PATH" ]; then
+            echo "LenoMusic.app not found"
+            find build -maxdepth 4 -print
+            exit 1
+          fi
+          echo "App: $APP_PATH"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Info.plist"
+          rm -rf Payload artifacts
+          mkdir -p Payload artifacts
+          cp -R "$APP_PATH" Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload artifacts/LenoMusic-unsigned.ipa
+          ls -lh artifacts/LenoMusic-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LenoMusic-unsigned-ipa
+          path: artifacts/LenoMusic-unsigned.ipa
+          if-no-files-found: error
