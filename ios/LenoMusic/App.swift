@@ -89,7 +89,10 @@ struct TrackTitle: View {
 
 struct LibraryView: View {
     @EnvironmentObject var player: Player
-    @State private var importing = false, creating = false, selecting = false, deleting = false
+    @State private var importing = false
+    @State    private    var    creating = false
+    @State    private    var    selecting = false
+    @State    private    var    deleting = false
     @State private var selected = Set<UUID>()
     @State private var name = ""
     private var lists: [Playlist] { player.library.playlists }
