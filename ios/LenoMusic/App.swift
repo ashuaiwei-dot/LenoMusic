@@ -199,7 +199,8 @@ struct ImportView: View {
     let initial: URL?
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var player: Player
-    @State private var text = "", name = ""
+    @State private var text = ""
+    @State    private    var    name = ""
     @State    private    var    error    =    ""
     @State private var preview: Playlist?
     @State private var choose = false, reading = false
